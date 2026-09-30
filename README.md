@@ -87,24 +87,6 @@ For **folders**, only plain existence in the baseline is checked (no
 recursive content comparison, for performance reasons) - an existing
 folder always counts as "Unchanged", a new one as "New".
 
-## Known limitation: no 32-bit support
-
-The plugin is deliberately shipped **64-bit only** (`VSCPlugin.wfx64`).
-
-Reason: the WMI class `Win32_ShadowCopy`, which we use to enumerate
-existing snapshots, is officially documented by Microsoft as
-**unavailable to 32-bit applications on 64-bit Windows**. A 32-bit
-process gets no error, just a silent empty result - exactly what we
-observed testing against a real 32-bit Total Commander install (the WMI
-query succeeded but returned 0 hits, even though `vssadmin list shadows`
-showed real snapshots).
-
-Source: Microsoft Learn, *Win32_ShadowCopy class*, "Remarks" section:
-
-> "This class is unavailable for 32-bit applications on Windows Server
-> 2008 x64."
-
-<https://learn.microsoft.com/en-us/previous-versions/windows/desktop/vsswmi/win32-shadowcopy>
 
 A 64-bit helper process that performs the WMI query on behalf of a
 32-bit Total Commander install would have been technically possible, but
